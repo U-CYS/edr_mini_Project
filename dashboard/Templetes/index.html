@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EDR Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #0f172a; color: white; }
+        .alert { color: red; }
+        .log { margin: 10px; padding: 10px; border: 1px solid #444; }
+    </style>
+</head>
+<body>
+
+<h1>🧠 Mini EDR Dashboard</h1>
+
+{% for log in logs %}
+<div class="log">
+    <p><b>Type:</b> {{ log.type }}</p>
+    <p><b>Details:</b> {{ log }}</p>
+
+    {% if log.analysis.status == "ALERT" %}
+        <p class="alert">🚨 ALERT DETECTED</p>
+    {% endif %}
+</div>
+{% endfor %}
+
+</body>
+</html>
